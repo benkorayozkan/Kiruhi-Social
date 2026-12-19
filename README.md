@@ -1,6 +1,7 @@
 
 # Kiruhi-Social
----
+
+
 
 Kiruhi Social is a social platform that connects people through content sharing, communication, and community interactions.
 
