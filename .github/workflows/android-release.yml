@@ -1,0 +1,100 @@
+
+name: Android Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build and Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Expo
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test -- --runInBand --passWithNoTests
+
+      - name: Build APK with EAS
+        id: eas_build
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          eas build \
+            --platform android \
+            --profile preview \
+            --non-interactive \
+            --wait \
+            --json > "$RUNNER_TEMP/build.json"
+
+          BUILD_ID=$(jq -r \
+            'if type == "array" then .[0].id else .id end' \
+            "$RUNNER_TEMP/build.json")
+
+          if [ -z "$BUILD_ID" ] || [ "$BUILD_ID" = "null" ]; then
+            echo "EAS build ID bulunamadı."
+            cat "$RUNNER_TEMP/build.json"
+            exit 1
+          fi
+
+          echo "build_id=$BUILD_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Download APK
+        id: artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          eas build:view \
+            "${{ steps.eas_build.outputs.build_id }}" \
+            --json > "$RUNNER_TEMP/build-view.json"
+
+          APK_URL=$(jq -r \
+            '.artifacts.buildUrl // empty' \
+            "$RUNNER_TEMP/build-view.json")
+
+          if [ -z "$APK_URL" ]; then
+            echo "APK indirme bağlantısı bulunamadı."
+            cat "$RUNNER_TEMP/build-view.json"
+            exit 1
+          fi
+
+          APK_PATH="$RUNNER_TEMP/app-${GITHUB_REF_NAME}.apk"
+
+          curl --fail --location \
+            "$APK_URL" \
+            --output "$APK_PATH"
+
+          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          generate_release_notes: true
+          files: ${{ steps.artifact.outputs.apk_path }}
+          fail_on_unmatched_files: true
+          overwrite_files: true
