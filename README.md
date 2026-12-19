@@ -22,3 +22,7 @@ Find your role below:
 - System Administrator: Deploying and maintaining infrastructure
 - Project Maintainer: Managing development and reviewing contributions
 
+Communication and Support
+---
+- Mail : kiruhiofficail@proton.me
+- Discord Server: https://discord.gg/Hy3SWBWKmf
