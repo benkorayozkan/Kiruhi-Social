@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "Kiruhisoscial",
@@ -7,6 +8,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "kiruhisoscial",
     "userInterfaceStyle": "automatic",
+
     "ios": {
       "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.kiruhisoscial.kiruhi",
@@ -14,25 +16,28 @@
         "ITSAppUsesNonExemptEncryption": false
       }
     },
+
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1A1028",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png"
       },
-      "predictiveBackGestureEnabled": false,
+      "predictiveBackGestureEnabled": true,
       "package": "com.kiruhisoscial.kiruhi"
     },
+
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
+
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#1A1028",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
@@ -46,13 +51,14 @@
           }
         }
       ],
-      "expo-sqlite",
-      "@react-native-google-signin/google-signin"
+      "expo-sqlite"
     ],
+
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
     },
+
     "extra": {
       "router": {
         "asyncRoutes": {
@@ -63,6 +69,7 @@
         "projectId": "cd4b2d2f-123a-4336-8d71-8816d31eb436"
       }
     },
+
     "owner": "kiruhisoscial"
   }
 }
