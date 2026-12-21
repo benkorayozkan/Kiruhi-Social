@@ -1,12 +1,6 @@
 
 import { useState } from "react";
-import {
-    View,
-    Text,
-    Image,
-    Pressable,
-    ScrollView,
-} from "react-native";
+import { View, Text, Image, Pressable, ScrollView } from "react-native";
 import { router } from "expo-router";
 import { Footprints, Check } from "lucide-react-native";
 
@@ -30,45 +24,33 @@ export default function StepTwoScreen() {
     const [search, setSearch] = useState("");
     const [selected, setSelected] = useState<string[]>([]);
 
-    const filteredPeople = people.filter((person) =>
+    const filteredPeople = people.filter(person =>
         person.name.toLowerCase().includes(search.toLowerCase())
     );
 
     const toggleFollow = (id: string) => {
-        setSelected((prev) =>
+        setSelected(prev =>
             prev.includes(id)
-                ? prev.filter((item) => item !== id)
-                : prev.length < 5
-                    ? [...prev, id]
-                    : prev
+                ? prev.filter(item => item !== id)
+                : prev.length < 5 ? [...prev, id] : prev
         );
     };
 
     return (
         <View className="flex-1 bg-white px-6">
-
-            {/* Step Bar */}
             <View className="mt-14">
-                <Bar
-                    size={14}
-                    leftText="Step"
-                    rightText="2"
-                    level={40}
-                />
+                <Bar size={14} leftText="Step" rightText="2" level={50} />
             </View>
 
-            {/* Title */}
             <View className="mt-8">
                 <Text className="text-2xl font-bold text-blue-500">
                     Follow 5 people
                 </Text>
-
                 <Text className="mt-2 text-sm text-gray-500">
                     Find people who share your interests.
                 </Text>
             </View>
 
-            {/* Search */}
             <View className="mt-6">
                 <Input
                     placeholder="Search people"
@@ -77,25 +59,19 @@ export default function StepTwoScreen() {
                 />
             </View>
 
-            {/* Selected Count */}
             <View className="mt-5 flex-row justify-between">
                 <Text className="font-semibold text-gray-800">
                     Suggested people
                 </Text>
-
                 <Text className="font-semibold text-blue-500">
                     {selected.length}/5 selected
                 </Text>
             </View>
 
-            {/* People Grid */}
-            <ScrollView
-                className="mt-5 flex-1"
-                showsVerticalScrollIndicator={false}
-            >
+            <ScrollView className="mt-5 flex-1" showsVerticalScrollIndicator={false}>
                 <View className="flex-row flex-wrap justify-between gap-y-7 pb-8">
-                    {filteredPeople.map((person) => {
-                        const isSelected = selected.includes(person.id);
+                    {filteredPeople.map(person => {
+                        const active = selected.includes(person.id);
 
                         return (
                             <Pressable
@@ -106,20 +82,16 @@ export default function StepTwoScreen() {
                                 <View className="relative">
                                     <Image
                                         source={{ uri: person.image }}
-                                        className={`h-20 w-20 rounded-full ${
-                                            isSelected
-                                                ? "border-[3px] border-blue-500"
-                                                : "border-2 border-gray-100"
+                                        className={`h-20 w-20 rounded-full border-[3px] ${
+                                            active ? "border-blue-500" : "border-gray-100"
                                         }`}
                                     />
-
-                                    {isSelected && (
+                                    {active && (
                                         <View className="absolute bottom-0 right-0 h-7 w-7 items-center justify-center rounded-full bg-blue-500">
                                             <Check size={16} color="white" />
                                         </View>
                                     )}
                                 </View>
-
                                 <Text className="mt-2 text-sm font-semibold text-gray-800">
                                     {person.name}
                                 </Text>
@@ -129,20 +101,14 @@ export default function StepTwoScreen() {
                 </View>
             </ScrollView>
 
-            {/* Next Button */}
             <View className="py-6">
                 <NextButton
                     size={24}
                     position="right"
                     icons={Footprints}
-                    onPress={() => {
-                        if (selected.length === 5) {
-                            router.push("./stepthree");
-                        }
-                    }}
+                    onPress={() => router.push("./stepthree")}
                 />
             </View>
-
         </View>
     );
 }
