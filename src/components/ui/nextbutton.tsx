@@ -13,7 +13,6 @@ import {
 
 import type { LucideIcon } from 'lucide-react-native';
 
-// Button Props
 type NextButtonProps = {
     icons?: LucideIcon;
     color?: string;
@@ -28,7 +27,7 @@ type NextButtonProps = {
 export default function NextButton({
     icons: Icon = ArrowRight,
     color = '#FFFFFF',
-    backgroundColor = '#A855F7',
+   backgroundColor = '#3B82F6',
     size = 24,
     disabled = false,
     loading = false,
@@ -36,13 +35,15 @@ export default function NextButton({
     onPress,
 }: NextButtonProps) {
 
-    // Animation Values
     const scale = useRef(new Animated.Value(1)).current;
     const rotation = useRef(new Animated.Value(0)).current;
+
+    const isDisabled = disabled || loading;
 
     // Loading Animation
     useEffect(() => {
         if (!loading) {
+            rotation.stopAnimation();
             rotation.setValue(0);
             return;
         }
@@ -58,11 +59,25 @@ export default function NextButton({
 
         animation.start();
 
-        return () => animation.stop();
+        return () => {
+            animation.stop();
+        };
     }, [loading, rotation]);
+
+    // Reset Scale
+    useEffect(() => {
+        if (isDisabled) {
+            Animated.spring(scale, {
+                toValue: 1,
+                useNativeDriver: true,
+            }).start();
+        }
+    }, [isDisabled, scale]);
 
     // Press Animation
     const handlePressIn = () => {
+        if (isDisabled) return;
+
         Animated.spring(scale, {
             toValue: 0.9,
             useNativeDriver: true,
@@ -78,14 +93,11 @@ export default function NextButton({
         }).start();
     };
 
-    // Rotation Animation
+    // Rotation
     const rotate = rotation.interpolate({
         inputRange: [0, 1],
         outputRange: ['0deg', '360deg'],
     });
-
-    // Button States
-    const isDisabled = disabled || loading;
 
     return (
         <Animated.View

@@ -2,7 +2,7 @@
 import NextButton from "@/components/ui/nextbutton";
 import { View, Text, TouchableOpacity } from "react-native";
 import { router } from 'expo-router';
-import { ArrowLeft, RotateCcw, MailPen } from 'lucide-react-native';
+import { ArrowLeft, RotateCcw, MailPen, ArrowRight } from 'lucide-react-native';
 import LottieView from 'lottie-react-native';
 
 export default function EmailverificationScreen() {
@@ -60,6 +60,11 @@ export default function EmailverificationScreen() {
                     icons={ArrowLeft}
                     position="left"
                     onPress={() => router.back()}
+                />
+                <NextButton
+                    icons={ArrowRight}
+                    position="right"
+                    onPress={() => router.push('./../onboarding/steponescreeen')}
                 />
             </View>
         </View>
