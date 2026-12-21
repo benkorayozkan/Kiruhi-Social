@@ -1,8 +1,10 @@
 
 import { useState } from 'react';
-import Bar from '@/components/ui/bar';
 import { View, Text, Image, Pressable } from 'react-native';
+import { router } from 'expo-router';
 import { Clapperboard, Trophy, Repeat2 } from 'lucide-react-native';
+
+import Bar from '@/components/ui/bar';
 
 const tabs = [
   { id: 'posts', Icon: Clapperboard },
@@ -26,7 +28,9 @@ export default function ProfileScreen() {
       />
 
       <Text className="text-lg font-bold mt-4">@username</Text>
-      <Text className="text-gray-500 text-base mt-1">Display Name</Text>
+      <Text className="text-gray-500 text-base mt-1">
+        Display Name
+      </Text>
 
       {/* Level */}
       <View className="w-full px-6 mt-5">
@@ -38,28 +42,35 @@ export default function ProfileScreen() {
         />
       </View>
 
-      {/* Followers */}
+      {/* Profile Stats */}
       <View className="w-full flex-row justify-around items-center mt-7 px-4">
 
-        <View className="items-center">
+
           <Text className="text-lg font-bold">12</Text>
           <Text className="text-gray-500 text-sm">Posts</Text>
-        </View>
+        
 
-        <View className="items-center">
+        <Pressable
+          className="flex-1 items-center"
+          onPress={() => router.push('/profile/followers')}
+        >
           <Text className="text-lg font-bold">12</Text>
           <Text className="text-gray-500 text-sm">Followers</Text>
-        </View>
+        </Pressable>
 
-        <View className="items-center">
+        <Pressable
+          className="flex-1 items-center"
+          onPress={() => router.push('/profile/following')}
+        >
           <Text className="text-lg font-bold">12</Text>
           <Text className="text-gray-500 text-sm">Following</Text>
-        </View>
+        </Pressable>
 
       </View>
 
       {/* Tabs */}
       <View className="w-full flex-row justify-around mt-6 border-b border-gray-200">
+
         {tabs.map(({ id, Icon }) => (
           <Pressable
             key={id}
@@ -76,21 +87,30 @@ export default function ProfileScreen() {
             )}
           </Pressable>
         ))}
+
       </View>
 
       {/* Tab Content */}
       <View className="w-full flex-1 p-4">
+
         {activeTab === 'posts' && (
-          <Text className="text-center text-gray-500">Posts content</Text>
+          <Text className="text-center text-gray-500">
+            Posts content
+          </Text>
         )}
 
         {activeTab === 'awards' && (
-          <Text className="text-center text-gray-500">Awards content</Text>
+          <Text className="text-center text-gray-500">
+            Awards content
+          </Text>
         )}
 
         {activeTab === 'reposts' && (
-          <Text className="text-center text-gray-500">Reposts content</Text>
+          <Text className="text-center text-gray-500">
+            Reposts content
+          </Text>
         )}
+
       </View>
 
     </View>
