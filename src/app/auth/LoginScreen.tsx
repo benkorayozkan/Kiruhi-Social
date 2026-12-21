@@ -94,7 +94,6 @@ export default function LoginScreen() {
                     <Text className="text-gray-600">
                         If you don't have an account,{' '}
                     </Text>
-
                     <Pressable
                         onPress={() => router.push('/auth/RegisterScreen')}
                     >

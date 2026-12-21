@@ -1,4 +1,8 @@
 
+/*
+ * Bottom Tabs Navigator
+ * https://reactnavigation.org/docs/bottom-tab-navigator/
+ */
 import { Tabs } from 'expo-router';
 import {
   House,
@@ -13,10 +17,27 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
+
+        /* Tab bar colors */
         tabBarActiveTintColor: '#A855F7',
         tabBarInactiveTintColor: '#888888',
+
+        /* Tab bar appearance */
+        tabBarStyle: {
+          height: 60,
+          paddingTop: 8,
+          paddingBottom: 8,
+          borderTopWidth: 0,
+          elevation: 0,
+        },
+
+        /* Icon positioning */
+        tabBarIconStyle: {
+          marginTop: 4,
+        },
       }}
     >
+      {/* Home */}
       <Tabs.Screen
         name="index"
         options={{
@@ -26,6 +47,7 @@ export default function TabsLayout() {
         }}
       />
 
+      {/* Explore */}
       <Tabs.Screen
         name="explore"
         options={{
@@ -35,6 +57,7 @@ export default function TabsLayout() {
         }}
       />
 
+      {/* Reels */}
       <Tabs.Screen
         name="reels"
         options={{
@@ -44,6 +67,7 @@ export default function TabsLayout() {
         }}
       />
 
+      {/* Profile */}
       <Tabs.Screen
         name="profile"
         options={{

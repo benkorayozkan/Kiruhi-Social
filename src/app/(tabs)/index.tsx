@@ -4,8 +4,11 @@ import './../../../global.css';
 
 export default function HomeScreen() {
     return (
-        <View>
-            <Text>HomeScreen</Text>
+        <View className="flex-1 items-center justify-center">
+
+            <Text className="mb-4 text-xl font-bold">
+                HomeScreen
+            </Text>
 
             {/* Navigate to LoginScreen */}
             <Pressable
@@ -16,6 +19,7 @@ export default function HomeScreen() {
                     Go to Login
                 </Text>
             </Pressable>
+
         </View>
     );
 }

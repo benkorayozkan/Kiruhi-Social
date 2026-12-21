@@ -1,40 +1,46 @@
-
-import { TextInput, View, Text } from 'react-native';
+import { TextInput, View, Text, Pressable } from 'react-native';
+import type { ReactNode } from 'react';
 
 type InputProps = {
-  label?: string;
-  placeholder?: string;
-  value: string;
-  onChangeText: (text: string) => void;
-  secureTextEntry?: boolean;
-  keyboardType?: 'default' | 'email-address' | 'numeric';
+    label?: string;
+    placeholder?: string;
+    value: string;
+    onChangeText: (text: string) => void;
+    secureTextEntry?: boolean;
+    keyboardType?: 'default' | 'email-address' | 'numeric';
+    rightElement?: ReactNode;
 };
 
 export default function Input({
-  label,
-  placeholder,
-  value,
-  onChangeText,
-  secureTextEntry = false,
-  keyboardType = 'default',
+    label,
+    placeholder,
+    value,
+    onChangeText,
+    secureTextEntry = false,
+    keyboardType = 'default',
+    rightElement,
 }: InputProps) {
-  return (
-    <View className="gap-2">
-      {label && (
-        <Text className="text-sm font-medium text-white">
-          {label}
-        </Text>
-      )}
+    return (
+        <View className="gap-2">
+            {label && (
+                <Text className="text-black font-semibold">
+                    {label}
+                </Text>
+            )}
 
-      <TextInput
-        className="h-12 rounded-xl border border-neutral-700 bg-neutral-900 px-4 text-white"
-        placeholder={placeholder}
-        placeholderTextColor="#888888"
-        value={value}
-        onChangeText={onChangeText}
-        secureTextEntry={secureTextEntry}
-        keyboardType={keyboardType}
-      />
-    </View>
-  );
+            <View className="flex-row items-center border border-gray-300 rounded-xl px-4">
+                <TextInput
+                    className="flex-1 py-4 text-black"
+                    placeholder={placeholder}
+                    placeholderTextColor="#9CA3AF"
+                    value={value}
+                    onChangeText={onChangeText}
+                    secureTextEntry={secureTextEntry}
+                    keyboardType={keyboardType}
+                />
+
+                {rightElement}
+            </View>
+        </View>
+    );
 }

@@ -21,16 +21,18 @@ type NextButtonProps = {
     size?: number;
     disabled?: boolean;
     loading?: boolean;
+    position?: 'left' | 'right';
     onPress?: () => void;
 };
 
 export default function NextButton({
     icons: Icon = ArrowRight,
     color = '#FFFFFF',
-    backgroundColor = '#00BFFF',
+    backgroundColor = '#A855F7',
     size = 24,
     disabled = false,
     loading = false,
+    position = 'right',
     onPress,
 }: NextButtonProps) {
 
@@ -62,7 +64,7 @@ export default function NextButton({
     // Press Animation
     const handlePressIn = () => {
         Animated.spring(scale, {
-            toValue: 0.90,
+            toValue: 0.9,
             useNativeDriver: true,
         }).start();
     };
@@ -76,7 +78,7 @@ export default function NextButton({
         }).start();
     };
 
-    // Rotation
+    // Rotation Animation
     const rotate = rotation.interpolate({
         inputRange: [0, 1],
         outputRange: ['0deg', '360deg'],
@@ -87,7 +89,9 @@ export default function NextButton({
 
     return (
         <Animated.View
-            className="absolute bottom-0 right-0 z-50 m-5"
+            className={`absolute bottom-0 z-50 m-5 ${
+                position === 'left' ? 'left-0' : 'right-0'
+            }`}
             style={{
                 transform: [{ scale }],
             }}
