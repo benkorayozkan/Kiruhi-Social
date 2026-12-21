@@ -160,10 +160,9 @@ export default function LoginScreen() {
 
             {/* Next Button */}
             <NextButton
-                disabled={!email || !password || !acceptedLegal}
-                onPress={() => console.log('Login')}
+                disabled={!email || !password}
+                onPress={() => router.push('/auth/EmailverificationScreen')}
             />
-
         </View>
     );
 }
