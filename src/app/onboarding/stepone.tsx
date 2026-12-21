@@ -1,25 +1,11 @@
 
 import { useMemo, useState } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
-import {
-    Footprints,
-    Gamepad2,
-    Code,
-    Music,
-    Camera,
-    Dumbbell,
-    Palette,
-    BookOpen,
-    Cpu,
-    Plane,
-    Film,
-    Utensils,
-} from "lucide-react-native";
-
+import { router } from 'expo-router';
+import {Footprints,Gamepad2,Code,Music,Camera,Dumbbell,Palette,BookOpen,Cpu,Plane,Film,Utensils,} from "lucide-react-native";
 import NextButton from "@/components/ui/nextbutton";
 import Bar from "@/components/ui/bar";
 import Input from "@/components/ui/Input";
-
 const interests = [
     { name: "Technology", icon: Cpu },
     { name: "Programming", icon: Code },
@@ -134,12 +120,13 @@ export default function StepOneScreen() {
                 </View>
             </ScrollView>
 
-            {/* Bottom */}
+            {/* next button */}
             <View className="py-8">
                 <NextButton
                     size={24}
                     position="right"
                     icons={Footprints}
+                    onPress={() => router.push('./steptwo')}
                 />
             </View>
 

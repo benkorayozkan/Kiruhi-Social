@@ -64,7 +64,7 @@ export default function EmailverificationScreen() {
                 <NextButton
                     icons={ArrowRight}
                     position="right"
-                    onPress={() => router.push('./../onboarding/steponescreeen')}
+                    onPress={() => router.push('./../onboarding/stepone')}
                 />
             </View>
         </View>
